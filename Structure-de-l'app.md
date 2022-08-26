@@ -30,11 +30,11 @@ Légende
 ```mermaid
 graph TD
     mode[(mode)]
-    cyclesHistory[(cyclesHistory)]
     rollingCalendar[(rollingCalendar)]
     startDate[(startDate)]
     mealRules[(mealRules)]
 
+    cyclesHistory[/cyclesHistory/]
     cyclesTally[/cyclesTally/]
     cycleCalendar[/cycleCalendar/]
     cycleStartDate[/cycleStartDate/]
