@@ -29,12 +29,12 @@ Légende
 
 ```mermaid
 graph TD
-    mode[(mode 🗃)]
-    rollingCalendar[(rollingCalendar 🗃)]
-    startDate[(startDate 🗃)]
-    mealRules[(mealRules 🗃)]
+    mode[(mode (localStorage))]
+    rollingCalendar[(rollingCalendar (localStorage))]
+    startDate[(startDate (localStorage))]
+    mealRules[(mealRules (localStorage))]
 
-    cyclesHistory[/cyclesHistory 🗃/]
+    cyclesHistory[/cyclesHistory (localStorage)/]
     cyclesTally[/cyclesTally/]
     cycleCalendar[/cycleCalendar/]
     cycleStartDate[/cycleStartDate/]
