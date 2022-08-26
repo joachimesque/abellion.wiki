@@ -26,15 +26,16 @@ Légende
 - Bloc "database" : store primaire
 - Bloc "data" : store dérivé d’un ou plusieurs stores
 - Bloc "decision" : décision d’après un ou plusieurs stores
+- 🗃 : store stocké sur une clé `localStorage`
 
 ```mermaid
 graph TD
-    mode[(mode ~localStorage)]
-    rollingCalendar[(rollingCalendar ~localStorage)]
-    startDate[(startDate ~localStorage)]
-    mealRules[(mealRules ~localStorage)]
+    mode[("mode 🗃")]
+    rollingCalendar[("rollingCalendar 🗃")]
+    startDate[("startDate 🗃")]
+    mealRules[("mealRules 🗃")]
 
-    cyclesHistory[/cyclesHistory ~localStorage/]
+    cyclesHistory[/"cyclesHistory 🗃"/]
     cyclesTally[/cyclesTally/]
     cycleCalendar[/cycleCalendar/]
     cycleStartDate[/cycleStartDate/]
