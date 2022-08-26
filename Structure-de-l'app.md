@@ -45,7 +45,7 @@ graph TD
         startDate --> cycleCalendar
         startDate --> cycleStartDate --> cycleCalendar
 
-        subgraph Analyse de l’historique
+        subgraph Analyse de l'historique
             cyclesHistory --> cyclesTally
         end
     end
