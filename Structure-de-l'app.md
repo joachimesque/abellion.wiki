@@ -23,18 +23,18 @@ Selon l’état de l’app, une ou plusieurs de ces sous-sections sont affichée
 
 Légende
 
-- Bloc "database" : store primaire lié à une clé du `localStorage`
+- Bloc "database" : store primaire
 - Bloc "data" : store dérivé d’un ou plusieurs stores
 - Bloc "decision" : décision d’après un ou plusieurs stores
 
 ```mermaid
 graph TD
-    mode[(mode)]
-    rollingCalendar[(rollingCalendar)]
-    startDate[(startDate)]
-    mealRules[(mealRules)]
+    mode[(mode fa:archive)]
+    rollingCalendar[(rollingCalendar fa:archive)]
+    startDate[(startDate fa:archive)]
+    mealRules[(mealRules fa:archive)]
 
-    cyclesHistory[/cyclesHistory/]
+    cyclesHistory[/cyclesHistory fa:archive/]
     cyclesTally[/cyclesTally/]
     cycleCalendar[/cycleCalendar/]
     cycleStartDate[/cycleStartDate/]
