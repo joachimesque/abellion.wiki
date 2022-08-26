@@ -48,17 +48,19 @@ graph TD
 
         subgraph Analyse de l'historique
             cyclesHistory --> cyclesTally
+            cyclesHistory -.-> cyclesHistory
         end
     end
     rollingCalendar --> cycleCalendar
 
-    selectedMeals -.-> cyclesHistory
-    
+    selectedMeals --> cyclesHistory
+
     mode --> modeSelector{{check mode value}}
     modeSelector -- track: cycleCalendar --> selectedMeals
     modeSelector -- preview: rollingCalendar --> selectedMeals
     cycleCalendar --> modeSelector
     rollingCalendar --> modeSelector
+    rollingCalendar -..-> rollingCalendar
 ```
 
 ### stores primaires
@@ -74,7 +76,7 @@ Enregistré dans une clé de `localStorage`.
 
 Utilisé dans les deux modes.
 
-Objet de type calendrier contenant (14 * 2 - 1) clés. Chaque clé représente un jour, contient un booléen qui indique si c’est la date du jour courant, et une liste contenant la valeur sélectionnée pour chaque repas, ou `null` si ce repas n’a pas été sélectionné.
+Objet de type calendrier contenant (14 * 2 - 1) clés. Chaque clé représente un jour, contient un booléen `is_today` qui indique si c’est la date du jour courant, et une liste `selection` contenant la valeur sélectionnée pour chaque repas, ou `null` si ce repas n’a pas été sélectionné.
 
 Ce calendrier est centré sur le jour actuel (précédé par (14 - 1) jours et succédé par (14 - 1) jours). Il est regénéré à chaque ouverture de l’app, en fonction de l’objet récupéré de `localStorage`.
 
