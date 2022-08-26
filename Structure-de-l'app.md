@@ -74,11 +74,27 @@ Enregistré dans une clé de `localStorage`.
 
 Utilisé dans les deux modes.
 
+Objet de type calendrier contenant (14 * 2 - 1) clés. Chaque clé représente un jour, contient un booléen qui indique si c’est la date du jour courant, et une liste contenant la valeur sélectionnée pour chaque repas, ou `null` si ce repas n’a pas été sélectionné.
+
+Ce calendrier est centré sur le jour actuel (précédé par (14 - 1) jours et succédé par (14 - 1) jours). Il est regénéré à chaque ouverture de l’app, en fonction de l’objet récupéré de `localStorage`.
+
+```json
+{
+  "2022-08-13": {
+    "is_today": false,
+    "selection": ["vegetarian", null]
+  },
+  …
+}
+```
+
 Enregistré dans une clé de `localStorage`.
 
 #### `startDate`
 
 Utilisé en mode Suivi.
+
+Objet Date du début de l’enregistrement. Défini lors du passage au mode Suivi.
 
 Enregistré dans une clé de `localStorage`.
 
@@ -86,15 +102,7 @@ Enregistré dans une clé de `localStorage`.
 
 Utilisé en mode Suivi.
 
-Enregistré dans une clé de `localStorage`.
-
-### stores dérivés
-
-#### `selectedMeals`
-
-Utilisé dans les deux modes.
-
-Objet qui garde en mémoire la sélection pour le calendrier du mode en cours.
+Objet “somme de menus par cycle” qui représente les choix de menus. Il comprend une clé par type de repas, et à chaque clé est affecté un entier qui représente le nombre de repas possibles au cours du cycle.
 
 ```json
 {
@@ -106,6 +114,16 @@ Objet qui garde en mémoire la sélection pour le calendrier du mode en cours.
   "fish_2": 0
 }
 ```
+
+Enregistré dans une clé de `localStorage`.
+
+### stores dérivés
+
+#### `selectedMeals`
+
+Utilisé dans les deux modes.
+
+Objet “somme de menus par cycle” (voir `mealRules`) qui garde en mémoire la sélection pour le calendrier du mode en cours. Mis à jour lors de la mise à jour du calendrier actif selon le mode (`rollingCalendar` en mode Aperçu, `cycleCalendar` en mode Suivi).
 
 #### `cycleStartDate`
 
@@ -123,9 +141,9 @@ Objet calendrier (voir `rollingCalendar`) pour un cycle de (14) jours qui début
 
 Utilisé en mode Suivi, pour l’analyse de l’historique.
 
-Enregistré dans une clé de `localStorage`.
-
 Objet mis à jour suite aux updates de `selectedMeals`. Il est composé d’une clé par cycle, chaque clé contient un objet de la dernière valeur de `selectedMeals` pour ce cycle.
+
+Enregistré dans une clé de `localStorage`.
 
 #### `cyclesTally`
 
